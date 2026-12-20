@@ -1,6 +1,6 @@
 // Service worker: makes the app installable and loads fast.
 // Pages are fetched fresh when online (so updates show up), cached as a fallback offline.
-const CACHE = 'assetqr-v10';
+const CACHE = 'assetqr-v11';
 const SHELL = ['./', './index.html', './view.html', './styles.css', './app.js', './db.js', './config.js', './qrcode.js',
   './manifest.webmanifest', './icons/lass-favicon.svg', './icons/lass-wordmark-light-bg.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
