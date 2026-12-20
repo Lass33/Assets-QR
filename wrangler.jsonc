@@ -1,7 +1,7 @@
 {
   // Cloudflare settings for the Lass Asset QR site (read by "npx wrangler deploy").
   // Static site only: every file in this folder is served as-is.
-  "name": "asset-qr",
+  "name": "assets-qr",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./",
