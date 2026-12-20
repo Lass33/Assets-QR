@@ -1,0 +1,6 @@
+/sw.js
+  Cache-Control: no-cache
+/*.js
+  Cache-Control: no-cache
+/view.html
+  X-Robots-Tag: noindex

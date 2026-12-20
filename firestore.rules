@@ -1,0 +1,76 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- helpers ----------
+    function signedIn() { return request.auth != null; }
+    function isSuper() {
+      return signedIn() && exists(/databases/$(database)/documents/superadmins/$(request.auth.uid));
+    }
+    function me() { return get(/databases/$(database)/documents/members/$(request.auth.uid)).data; }
+    function companyActive(cid) {
+      return get(/databases/$(database)/documents/companies/$(cid)).data.get('active', true) == true;
+    }
+    // Signed-in, active member of this company, and the company is active
+    function member(cid) {
+      return signedIn()
+        && exists(/databases/$(database)/documents/members/$(request.auth.uid))
+        && me().cid == cid
+        && me().active == true
+        && companyActive(cid);
+    }
+    // Has a permission in this company (platform owner has all)
+    function can(cid, p) { return isSuper() || (member(cid) && me().perms.get(p, false) == true); }
+
+    // ---------- platform owners (managed only in the Firebase console) ----------
+    match /superadmins/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list, write: if false;
+    }
+
+    // ---------- companies ----------
+    match /companies/{cid} {
+      // name / logo / colour are public: needed for the login list and the scan page
+      allow read: if true;
+      allow create, delete: if isSuper();
+      allow update: if isSuper()
+        || (can(cid, 'users')
+            && request.resource.data.diff(resource.data).affectedKeys()
+                 .hasOnly(['name', 'logo', 'color', 'tagPrefix', 'updatedAt']));
+
+      // ---------- assets of a company ----------
+      match /assets/{assetId} {
+        allow get: if true;                       // anyone who scans the QR
+        allow list: if can(cid, 'view');
+        allow create: if can(cid, 'add');
+        allow update: if can(cid, 'edit');
+        allow delete: if can(cid, 'delete');
+      }
+    }
+
+    // ---------- users (one document per sign-in account) ----------
+    match /members/{uid} {
+      allow get: if (signedIn() && request.auth.uid == uid)
+        || isSuper() || can(resource.data.cid, 'users');
+      allow list: if isSuper() || can(resource.data.cid, 'users');
+      allow create: if isSuper() || can(request.resource.data.cid, 'users');
+      allow update: if isSuper()
+        || (can(resource.data.cid, 'users') && request.resource.data.cid == resource.data.cid)
+        || (signedIn() && request.auth.uid == uid
+            && request.resource.data.diff(resource.data).affectedKeys()
+                 .hasOnly(['lastLogin', 'mustChangePassword', 'passwordChangedAt']));
+      allow delete: if isSuper() || can(resource.data.cid, 'users');
+    }
+
+    // ---------- username -> sign-in lookup (no secrets inside) ----------
+    match /logins/{key} {
+      allow get: if true;
+      allow list: if false;
+      allow create: if (isSuper() || can(request.resource.data.cid, 'users'))
+        && key == request.resource.data.cid + '__' + request.resource.data.username;
+      allow update: if (isSuper() || (can(resource.data.cid, 'users') && can(request.resource.data.cid, 'users')))
+        && key == request.resource.data.cid + '__' + request.resource.data.username;
+      allow delete: if isSuper() || can(resource.data.cid, 'users');
+    }
+  }
+}

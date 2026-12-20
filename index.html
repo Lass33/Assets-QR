@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lass Asset QR</title>
+<meta name="theme-color" content="#0f4c81">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lass Assets">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="icons/lass-favicon.svg">
+<link rel="stylesheet" href="styles.css">
+<script src="qrcode.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+  /* Lass loading screen – inline so it shows before anything else loads */
+  #splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#05070B;transition:opacity .45s ease,visibility .45s}
+  #splash.out{opacity:0;visibility:hidden}
+</style>
+</head>
+<body>
+<div id="splash" role="status" aria-label="Loading">
+  <svg viewBox="0 0 120 120" width="84" height="84" aria-hidden="true"><rect x=".5" y=".5" width="119" height="119" rx="26" fill="#05070B" stroke="#1E2635"/><path d="M50 40 V80 H70" fill="none" stroke="#1E2635" stroke-width="10" stroke-linecap="square"/><path d="M50 40 V80 H70" fill="none" stroke="#F4F6FA" stroke-width="10" stroke-linecap="square" pathLength="100" stroke-dasharray="100"><animate attributeName="stroke-dashoffset" values="100;0;0" keyTimes="0;.6;1" dur="1.6s" repeatCount="indefinite"/></path><circle cx="72" cy="80" r="8" fill="#22D3EE"><animate attributeName="opacity" values=".2;.2;1;1" keyTimes="0;.55;.7;1" dur="1.6s" repeatCount="indefinite"/></circle></svg>
+</div>
+<script>
+  // Hide the loading screen when the app says it is ready (and never longer than 8 s).
+  (function () {
+    var t0 = Date.now();
+    window.hideSplash = function () {
+      var el = document.getElementById('splash'); if (!el || el.classList.contains('out')) return;
+      setTimeout(function () { el.classList.add('out'); setTimeout(function () { el.remove(); }, 600); }, Math.max(0, 900 - (Date.now() - t0)));
+    };
+    setTimeout(window.hideSplash, 8000);
+  })();
+</script>
+
+<header class="topbar">
+  <div class="logo"><img id="topLogo" class="custom" src="icons/lass-favicon.svg" alt=""></div>
+  <div class="tb-text"><h1 id="topTitle">Asset QR</h1><div class="sub" id="topSub">Asset register &amp; QR labels</div></div>
+  <div class="spacer"></div>
+  <button class="icon-btn hidden" id="btnMenu" aria-label="Menu">•••</button>
+</header>
+<nav class="tabs hidden" id="tabs"></nav>
+
+<main id="view" class="wrap"><div class="empty">Loading…</div></main>
+
+<button class="fab hidden" id="fab">＋ Add asset</button>
+<div class="modal hidden" id="modal"><div class="sheet" id="sheet"></div></div>
+<div id="printArea"></div>
+<input type="file" id="csvFile" accept=".csv,text/csv" class="hidden">
+<input type="file" id="logoFile" accept="image/*" class="hidden">
+
+<script type="module" src="app.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>
