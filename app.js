@@ -247,11 +247,11 @@ $('#btnMenu').addEventListener('click', () => {
   openModal(`${head('Menu')}
   <div class="sheet-body" style="display:grid;gap:8px">
     <div class="hint" style="margin:0 0 4px">Signed in as <b>${esc(session.displayName || session.username)}</b> · ${session.isSuper ? 'Platform owner' : esc((DB.ROLES[session.role] || DB.ROLES.custom).label)}${session.isSuper ? '' : ` (<code>${esc(session.username)}</code>)`}${ctx ? ` · ${esc(ctx.company.name)}` : ''}</div>
-    ${inAssets && p.labels ? `<button class="btn" id="mAll">🖨️ Print labels for all assets (${assets.length})</button>` : ''}
-    ${inAssets && p.export ? '<button class="btn" id="mExport">⬇️ Export to Excel (CSV)</button>' : ''}
-    ${inAssets && p.export && p.add ? '<button class="btn" id="mImport">⬆️ Import from Excel (CSV)</button><button class="btn" id="mTpl">📄 Download import template</button>' : ''}
-    <button class="btn" id="mPw">🔑 Change my password</button>
-    ${DB.demoMode ? '<button class="btn danger" id="mReset">↺ Reset demo data</button>' : ''}
+    ${inAssets && p.labels ? `<button class="btn" id="mAll"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><rect x="6" y="14" width="12" height="8"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/></svg> Print labels for all assets (${assets.length})</button>` : ''}
+    ${inAssets && p.export ? '<button class="btn" id="mExport"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg> Export to Excel (CSV)</button>' : ''}
+    ${inAssets && p.export && p.add ? '<button class="btn" id="mImport"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9"/><path d="m7 14 5-5 5 5"/><path d="M5 3h14"/></svg> Import from Excel (CSV)</button><button class="btn" id="mTpl"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> Download import template</button>' : ''}
+    <button class="btn" id="mPw"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 21 2"/><path d="m16 7 3 3"/></svg> Change my password</button>
+    ${DB.demoMode ? '<button class="btn danger" id="mReset"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg> Reset demo data</button>' : ''}
     <button class="btn" id="mOut">Sign out</button>
   </div>`);
   const on = (id, fn) => { const el = $(id); if (el) el.onclick = fn; };
@@ -298,7 +298,7 @@ async function assetsView() {
     ${p.labels ? '<button class="btn" id="btnSelectAll">Select all</button>' : ''}
   </div>
   <div class="selbar hidden" id="selbar"><span id="selCount">0 selected</span><div class="spacer"></div>
-    <button class="btn small" id="btnPrintSel">🖨️ Print labels</button><button class="btn small" id="btnClearSel">Clear</button></div>
+    <button class="btn small" id="btnPrintSel"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><rect x="6" y="14" width="12" height="8"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/></svg> Print labels</button><button class="btn small" id="btnClearSel">Clear</button></div>
   <div class="list" id="list"><div class="empty">Loading…</div></div>`;
   $('#q').addEventListener('input', (e) => { search = norm(e.target.value); renderAssets(); });
   $('#typeFilter').addEventListener('change', (e) => { typeFilter = e.target.value; renderAssets(); });
@@ -357,7 +357,7 @@ function renderAssets() {
     return `<div class="item" data-id="${esc(a.id)}" style="${p.labels ? '' : 'grid-template-columns:1fr auto'}">
       ${p.labels ? `<input type="checkbox" data-sel="${esc(a.id)}" ${selected.has(a.id) ? 'checked' : ''} aria-label="Select">` : ''}
       <div><div class="t"><span class="tag">${esc(a.tag)}</span>${esc(a.name)}</div>
-        <div class="meta">👤 ${who}${a.location ? ' &nbsp;·&nbsp; 📍 ' + esc(a.location) : ''}</div></div>
+        <div class="meta"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg> ${who}${a.location ? ' &nbsp;·&nbsp; <svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> ' + esc(a.location) : ''}</div></div>
       ${pill(a.status)}</div>`;
   }).join('') : `<div class="empty">${assets.length ? 'No assets match your search.' : (p.add ? 'No assets yet. Tap <b>＋ Add asset</b> to create the first one.' : 'No assets yet.')}</div>`;
   updateSelbar();
@@ -397,11 +397,11 @@ function openDetail(id) {
     <div class="section-h">Previous owners</div>
     ${(a.history || []).length ? `<div class="hist">${a.history.map((h) => `<div><b>${esc(h.name || '—')}</b>${h.empId ? ` #${esc(h.empId)}` : ''}${h.dept ? ' · ' + esc(h.dept) : ''}<br><small>${fmtDate(h.from) || '?'} → ${fmtDate(h.to) || '?'}</small></div>`).join('')}</div>` : '<div style="color:var(--muted);font-size:14px">No previous owners.</div>'}
     <div class="actions">
-      ${p.edit ? '<button class="btn primary" id="dEdit">✏️ Edit</button>' : ''}
-      ${p.labels ? '<button class="btn" id="dPng">⬇️ QR image</button><button class="btn" id="dLabel">🖨️ Print label</button>' : ''}
-      <a class="btn" href="${esc(link)}" target="_blank" rel="noopener">🔗 Open scan page</a>
-      <button class="btn" id="dCopy">📋 Copy link</button>
-      ${p.delete ? '<button class="btn danger" id="dDel">🗑️ Delete</button>' : ''}
+      ${p.edit ? '<button class="btn primary" id="dEdit"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> Edit</button>' : ''}
+      ${p.labels ? '<button class="btn" id="dPng"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg> QR image</button><button class="btn" id="dLabel"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><rect x="6" y="14" width="12" height="8"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/></svg> Print label</button>' : ''}
+      <a class="btn" href="${esc(link)}" target="_blank" rel="noopener"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg> Open scan page</a>
+      <button class="btn" id="dCopy"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy link</button>
+      ${p.delete ? '<button class="btn danger" id="dDel"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg> Delete</button>' : ''}
     </div>
   </div>`);
   const on = (s, fn) => { const el = $(s); if (el) el.onclick = fn; };
@@ -550,7 +550,7 @@ function openLabels(list) {
     <div id="lPrev" style="border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff"></div>
     <div class="preview-note" id="lInfo"></div>
     <div class="preview-note">In the print dialog choose <b>A4</b>, scale <b>100%</b> (“Actual size”), and turn off headers/footers.</div>
-    <div class="actions"><button class="btn primary" id="lPrint">🖨️ Print</button><button class="btn" data-close>Close</button></div>
+    <div class="actions"><button class="btn primary" id="lPrint"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><rect x="6" y="14" width="12" height="8"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/></svg> Print</button><button class="btn" data-close>Close</button></div>
   </div>`);
   const update = () => {
     labelOpts = { layout: $('#lLayout').value, start: Math.max(1, parseInt($('#lStart').value, 10) || 1), copies: Math.min(20, Math.max(1, parseInt($('#lCopies').value, 10) || 1)),
@@ -716,7 +716,7 @@ function memberForm(m) {
       <div class="hint">The user will have to choose a new password at their next sign-in.</div></fieldset>` : ''}
     <div class="err" id="mErr"></div>
     <div class="actions" style="justify-content:space-between">
-      <div>${!isNew && !self ? '<button type="button" class="btn danger" id="mDel">🗑️ Delete user</button>' : ''}</div>
+      <div>${!isNew && !self ? '<button type="button" class="btn danger" id="mDel"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg> Delete user</button>' : ''}</div>
       <div style="display:flex;gap:8px"><button type="button" class="btn" data-close>Cancel</button><button class="btn primary" type="submit" id="mSave">${isNew ? 'Create user' : 'Save'}</button></div>
     </div>
   </form>`);
@@ -766,8 +766,8 @@ function shareLogin(company, username, password, name) {
     <p style="margin-top:0">Send these login details to <b>${esc(name)}</b>:</p>
     <pre style="white-space:pre-wrap;background:var(--bg);border-radius:12px;padding:12px;font:14px/1.5 ui-monospace,Menlo,monospace">${esc(text)}</pre>
     <div class="actions">
-      <button class="btn primary" id="shCopy">📋 Copy</button>
-      <a class="btn" href="https://wa.me/?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">💬 Send on WhatsApp</a>
+      <button class="btn primary" id="shCopy"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+      <a class="btn" href="https://wa.me/?text=${encodeURIComponent(text)}" target="_blank" rel="noopener"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.8 7L3 21l2-6A8 8 0 1 1 21 12z"/></svg> Send on WhatsApp</a>
       <button class="btn" data-close>Done</button>
     </div>
   </div>`);

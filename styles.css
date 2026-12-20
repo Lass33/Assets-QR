@@ -274,3 +274,9 @@ body.dark pre{background:#0B1018!important}
 body.login-mode .round-btn{display:none}
 body.dark .item .tag,body.dark .sheet-head span{color:color-mix(in srgb,var(--brand) 45%,#fff)!important;background:color-mix(in srgb,var(--brand) 25%,var(--card))}
 body.dark a{color:#22D3EE}
+
+.ic{flex:none;vertical-align:-3px}
+.actions a.btn,.btn{text-decoration:none;color:inherit}
+.btn.primary{color:var(--card)}
+.btn.danger{color:var(--bad)}
+.item .meta .ic{width:14px;height:14px;vertical-align:-2px;opacity:.7}
