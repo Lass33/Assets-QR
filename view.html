@@ -35,7 +35,7 @@
 
 <script type="module">
 import { CONFIG } from './config.js';
-import { getAsset, getCompany } from './db.js';
+import { getAsset, getCompany, demoMode } from './db.js';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmt = (s) => { if (!s) return ''; const d = new Date(s + 'T00:00'); return isNaN(d) ? s : d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }); };
@@ -52,6 +52,7 @@ else {
     const [company, a] = await Promise.all([getCompany(cid), getAsset(cid, id)]);
     if (company) brand(company);
     if (!company || company.active === false) msg('⛔', 'Not available', 'This asset register is not active.');
+    else if (!a && demoMode) msg('🧪', 'Demo mode', 'This app is running in demo mode, so assets are saved only in the browser where they were created. Connect Firebase to make every sticker work on any phone.');
     else if (!a) msg('❓', 'Asset not found', 'This QR code is not linked to an asset any more. Please contact the asset team.');
     else render(a, company);
   } catch (e) { console.error(e); msg('⚠️', 'Could not load', 'Check your internet connection and try again.'); }
