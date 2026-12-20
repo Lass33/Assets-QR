@@ -207,3 +207,70 @@ body.login-mode .login .btn.primary{background:#0B0F17;border-color:#0B0F17;box-
 body.login-mode .login .btn.primary:hover{background:#1a2230}
 .lass-copy{text-align:center;color:rgba(255,255,255,.55);font-size:12px;margin:18px 0 30px}
 body.login-mode .demo-logins{font-size:12px}
+
+/* =========================================================
+   Lass dashboard look (matches the roster app)
+   ========================================================= */
+:root{--bg:#F1F4F9;--card:#fff;--ink:#0B0F17;--muted:#64748B;--line:#E3E8F0;--r:22px;
+  --shadow:0 1px 2px rgba(11,15,23,.04),0 8px 24px rgba(11,15,23,.05)}
+.topbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  color:var(--ink);padding:calc(env(safe-area-inset-top) + 12px) 18px 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.topbar .logo{width:42px;height:42px;border-radius:12px;background:#05070B;box-shadow:var(--shadow);flex:none;display:grid;place-items:center;overflow:hidden}
+.topbar .logo img,.topbar .logo img.custom{width:42px;height:42px;object-fit:contain}
+.tabs{position:static;order:0;display:flex;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px;overflow-x:auto;box-shadow:var(--shadow);scrollbar-width:none;max-width:100%}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{border:0;background:none;border-radius:999px;padding:9px 18px;font-weight:600;color:var(--ink);opacity:.8;white-space:nowrap;cursor:pointer;border-bottom:0}
+.tabs button:hover{opacity:1;background:var(--bg)}
+.tabs button.on{background:var(--ink);color:var(--card);opacity:1;border-bottom:0}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:10px 16px;color:var(--ink);box-shadow:var(--shadow);white-space:nowrap;max-width:220px;overflow:hidden;text-overflow:ellipsis;font:inherit}
+.user-chip{cursor:pointer}
+.user-chip b{font-weight:700}
+.round-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow);flex:none}
+.greet{margin:10px 0 22px}
+.greet h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:0 0 6px;font-weight:700;letter-spacing:-.02em}
+.greet div{color:var(--muted);font-size:14px}
+.wrap{max-width:1200px}
+.stat,.item,.row{border:1px solid var(--line);box-shadow:var(--shadow);border-radius:var(--r)}
+.stat{padding:18px 20px}
+.stat b{font-size:28px}
+.stat.on{border-color:var(--ink);outline:0}
+.item,.row{padding:16px 18px}
+.item:hover,.row:hover{outline:0;border-color:color-mix(in srgb,var(--ink) 25%,var(--line))}
+.btn{border-radius:999px;padding:10px 18px;font-weight:600}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--card);box-shadow:0 6px 16px rgba(11,15,23,.18)}
+.btn.primary:hover{background:color-mix(in srgb,var(--ink) 85%,#fff)}
+.fab{background:var(--ink);color:var(--card);border-radius:999px;padding:15px 22px}
+.search input,select.btn{border-radius:999px;background:var(--card)}
+.search input{padding:13px 14px 13px 40px}
+.selbar{border-radius:999px;padding:8px 10px 8px 18px}
+.sheet{border-radius:26px 26px 0 0}
+@media(min-width:720px){.sheet{border-radius:26px}}
+.banner{border-radius:var(--r);padding:14px 18px}
+.info-box{border-radius:16px}
+.item .tag{background:color-mix(in srgb,var(--brand) 12%,var(--card));color:var(--brand)}
+/* company brand colour is used as an accent (tags, avatars, checkboxes); the main controls stay Lass black */
+@media(max-width:720px){
+  .topbar{padding:calc(env(safe-area-inset-top) + 10px) 12px 10px;gap:8px}
+  .tabs{order:10;flex-basis:100%}
+  .co-chip{display:none}
+  .topbar .logo{width:40px;height:40px}
+  .greet{margin:6px 0 16px}
+}
+/* ---------- dark mode ---------- */
+body.dark{--bg:#05070B;--card:#0F141D;--ink:#F4F6FA;--muted:#94A3B8;--line:#1E2635;--accent:#13202c;
+  --ok-bg:#0f2a1c;--warn-bg:#2b2110;--bad-bg:#2e1414;--idle-bg:#1a2130;--shadow:0 1px 2px rgba(0,0,0,.4)}
+body.dark .modal{background:rgba(0,0,0,.6)}
+body.dark .sheet,body.dark .sheet-head,body.dark .login,body.dark .qrbox{background:var(--card);color:var(--ink)}
+body.dark label.f input,body.dark label.f select,body.dark label.f textarea,body.dark .search input,body.dark .btn,body.dark .role-pick button{background:#0B1018;color:var(--ink);border-color:var(--line)}
+body.dark .btn.primary{background:var(--ink);color:#05070B}
+body.dark .perm-grid label{background:#0B1018}
+body.dark .banner{background:#2b2110;color:#f6d79a;border-color:#4a3a18}
+body.dark .info-box{background:#0B1A24}
+body.dark .info-box code,body.dark .demo-logins code{background:#05070B}
+body.dark .close{background:#1a2130;color:var(--ink)}
+body.dark .tabs button.on{color:#05070B}
+body.dark .qrbox svg{background:#fff;border-radius:8px}
+body.dark pre{background:#0B1018!important}
+body.login-mode .round-btn{display:none}
+body.dark .item .tag,body.dark .sheet-head span{color:color-mix(in srgb,var(--brand) 45%,#fff)!important;background:color-mix(in srgb,var(--brand) 25%,var(--card))}
+body.dark a{color:#22D3EE}

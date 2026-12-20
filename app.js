@@ -81,10 +81,25 @@ function setBrand(company) {
 function applyBranding() {
   setBrand(ctx ? ctx.company : null);
   $('#topTitle').textContent = ctx ? ctx.company.name : CONFIG.appName;
-  $('#topSub').textContent = session.isSuper ? `Platform owner · ${session.username}`
-    : `${session.displayName || session.username} · ${(DB.ROLES[session.role] || DB.ROLES.custom).label}`;
+  $('#topSub').textContent = (session.displayName || session.username || '').split(' ')[0] || 'Menu';
+  $('#coChip').classList.toggle('hidden', false);
   document.title = `${ctx ? ctx.company.name + ' – ' : ''}${CONFIG.appName}`;
 }
+
+// ---------- dark mode ----------
+function setDark(on) {
+  document.body.classList.toggle('dark', on);
+  $('#icMoon').classList.toggle('hidden', on); $('#icSun').classList.toggle('hidden', !on);
+  try { localStorage.setItem('assetqr_dark', on ? '1' : '0'); } catch (e) {}
+}
+setDark(localStorage.getItem('assetqr_dark') === '1');
+$('#btnTheme').addEventListener('click', () => setDark(!document.body.classList.contains('dark')));
+
+function greeting() {
+  const h = new Date().getHours();
+  return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+}
+const todayLong = () => new Date().toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
 
 // =====================================================================
 //  boot & sign-in
@@ -107,12 +122,13 @@ function route(s) {
 function chrome(on) {
   $('#btnMenu').classList.toggle('hidden', !on);
   $('#tabs').classList.toggle('hidden', !on);
+  $('#coChip').classList.toggle('hidden', !on);
   if (!on) $('#fab').classList.add('hidden');
 }
 
 async function showLogin(msg = '') {
   session = null; ctx = null; chrome(false); setBrand(null); document.body.classList.add('login-mode');
-  $('#topTitle').textContent = `${CONFIG.brandName || 'Lass'} ${CONFIG.appName}`; $('#topSub').textContent = 'Asset register & QR labels';
+  $('#topTitle').textContent = `${CONFIG.brandName || 'Lass'} ${CONFIG.appName}`;
   let companies = [];
   try { companies = (await DB.listCompanies()).filter((c) => c.active !== false).sort((a, b) => a.name.localeCompare(b.name)); }
   catch (e) { msg = msg || 'Could not load the company list. Check your connection.'; }
@@ -230,7 +246,7 @@ $('#btnMenu').addEventListener('click', () => {
   const p = P(), inAssets = tab === 'assets' && ctx;
   openModal(`${head('Menu')}
   <div class="sheet-body" style="display:grid;gap:8px">
-    <div class="hint" style="margin:0 0 4px">Signed in as <b>${esc(session.displayName || session.username)}</b>${session.isSuper ? '' : ` (<code>${esc(session.username)}</code>)`}${ctx ? ` · ${esc(ctx.company.name)}` : ''}</div>
+    <div class="hint" style="margin:0 0 4px">Signed in as <b>${esc(session.displayName || session.username)}</b> · ${session.isSuper ? 'Platform owner' : esc((DB.ROLES[session.role] || DB.ROLES.custom).label)}${session.isSuper ? '' : ` (<code>${esc(session.username)}</code>)`}${ctx ? ` · ${esc(ctx.company.name)}` : ''}</div>
     ${inAssets && p.labels ? `<button class="btn" id="mAll">🖨️ Print labels for all assets (${assets.length})</button>` : ''}
     ${inAssets && p.export ? '<button class="btn" id="mExport">⬇️ Export to Excel (CSV)</button>' : ''}
     ${inAssets && p.export && p.add ? '<button class="btn" id="mImport">⬆️ Import from Excel (CSV)</button><button class="btn" id="mTpl">📄 Download import template</button>' : ''}
@@ -271,6 +287,8 @@ function changePwModal() {
 async function assetsView() {
   const p = P();
   $('#view').innerHTML = `
+  <div class="greet"><h1>${greeting()}, ${esc((session.displayName || session.username || '').split(' ')[0])}</h1>
+    <div>${todayLong()} · ${esc(ctx.company.name)}</div></div>
   ${DB.demoMode ? '<div class="banner"><b>Demo mode:</b> data is saved only in this browser. Add your Firebase settings in <code>config.js</code> to go live.</div>' : ''}
   <div class="stats" id="stats"></div>
   <div class="toolbar">
@@ -904,6 +922,7 @@ function companyView() {
 let companies = [];
 async function companiesView() {
   $('#view').innerHTML = `
+  <div class="greet"><h1>${greeting()}, ${esc((session.displayName || 'owner').split(' ')[0])}</h1><div>${todayLong()} · Platform owner</div></div>
   ${DB.demoMode ? '<div class="banner"><b>Demo mode:</b> data is saved only in this browser.</div>' : ''}
   <div class="page-h"><h2>Companies</h2><button class="btn primary" id="coAdd">＋ Add company</button></div>
   <div class="list" id="coList"><div class="empty">Loading…</div></div>`;
