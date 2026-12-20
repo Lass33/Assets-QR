@@ -10,7 +10,7 @@
 export const CONFIG = {
   appName: "Asset QR",
   brandName: "Lass",          // your platform brand (logo: icons/lass-logo.svg)
-  publicUrl: "",
+  publicUrl: "https://assets-qr.hassanbat33.workers.dev",
   firebase: {
     apiKey: "",
     authDomain: "",

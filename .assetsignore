@@ -5,3 +5,4 @@ wrangler.jsonc
 netlify.toml
 README.md
 firestore.rules
+.wrangler
